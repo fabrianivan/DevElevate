@@ -24,6 +24,15 @@ router.post('/analyze', async (req, res) => {
 
   const username = githubUsername.trim();
 
+  // GitHub usernames are at most 39 letters, digits or hyphens. Rejecting
+  // anything else keeps the value from changing the GitHub API URL path.
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(username)) {
+    return res.status(400).json({
+      error: 'VALIDATION_ERROR',
+      message: 'GitHub username is not valid.',
+    });
+  }
+
   try {
     console.log(`\n📡 Analyzing GitHub profile: ${username}`);
 
